@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}NovaStore - Order Success{% endblock %}
+
+{% block content %}
+<main style="max-width: 1200px; margin: 3rem auto; padding: 0 2rem; flex: 1; display: flex; align-items: center; justify-content: center; width: 100%;">
+    <div class="success-card">
+        <div class="success-icon">
+            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+        </div>
+        <h1 class="success-title">Order Placed Successfully!</h1>
+        <p class="success-text">Thank you for your purchase. Your order has been processed and is ready for shipment.</p>
+        
+        <!-- Order Details box -->
+        <div style="background: rgba(255, 255, 255, 0.02); border: 1px solid var(--border-color); border-radius: var(--border-radius-md); padding: 1.5rem; text-align: left; margin-bottom: 2rem;">
+            <h3 style="font-size: 1.1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem; margin-bottom: 1rem; color: white;">Order Details</h3>
+            
+            <div style="display: grid; grid-template-columns: 100px 1fr; gap: 0.5rem; font-size: 0.95rem; margin-bottom: 1rem;">
+                <span style="color: var(--text-secondary);">Order ID:</span>
+                <span style="font-weight: 600; color: white;">#{{ order.id }}</span>
+
+                <span style="color: var(--text-secondary);">Status:</span>
+                <span class="badge badge-paid" style="width: fit-content; padding: 0.1rem 0.5rem; font-size: 0.75rem;">Paid &amp; Approved</span>
+
+                <span style="color: var(--text-secondary);">Ship To:</span>
+                <span style="color: white;">{{ order.first_name }} {{ order.last_name }}<br>{{ order.address }}, {{ order.postal_code }} {{ order.city }}</span>
+            </div>
+
+            <h4 style="font-size: 0.95rem; margin-bottom: 0.5rem; color: white;">Items:</h4>
+            <ul style="list-style: none; padding-left: 0;">
+                {% for item in order.items.all %}
+                    <li style="display: flex; justify-content: space-between; font-size: 0.9rem; padding: 0.25rem 0; border-bottom: 1px dashed rgba(255, 255, 255, 0.03);">
+                        <span style="color: var(--text-secondary);">{{ item.product.name }} <strong style="color: white;">x{{ item.quantity }}</strong></span>
+                        <span style="color: white;">${{ item.get_cost }}</span>
+                    </li>
+                {% endfor %}
+            </ul>
+
+            <div style="display: flex; justify-content: space-between; font-weight: 700; border-top: 1px solid var(--border-color); margin-top: 1rem; padding-top: 0.75rem; font-size: 1.1rem;">
+                <span style="color: white;">Total Paid:</span>
+                <span style="color: var(--primary-color); font-family: 'Outfit', sans-serif;">${{ order.get_total_cost }}</span>
+            </div>
+        </div>
+
+        <a href="{% url 'store:product_list' %}" class="btn">
+            Continue Shopping
+        </a>
+    </div>
+</main>
+{% endblock %}
